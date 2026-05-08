@@ -1,0 +1,4 @@
+# Colab Pro CUDA fallback ONLY — never install in local env (see PITFALLS.md #2, STACK.md "What NOT to Use")
+trl==1.3.0
+peft==0.19.1
+bitsandbytes>=0.43.0

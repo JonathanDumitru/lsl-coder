@@ -1,0 +1,39 @@
+[project]
+name = "lsl-coder"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "mlx-lm==0.31.3",
+    "transformers==5.8.0",
+    "datasets==4.8.5",
+    "tokenizers==0.22.2",
+    "huggingface-hub==1.14.0",
+    "accelerate==1.13.0",
+    "anthropic>=0.28.0",
+    "openai>=1.0.0",
+    "tenacity>=8.0.0",
+    "tensorboard>=2.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest>=8.0.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: marks tests that load model weights (deselect with '-m not slow')",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
