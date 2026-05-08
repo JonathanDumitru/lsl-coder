@@ -28,12 +28,13 @@ A user describes what they want a Second Life object to do, in plain English, an
 - [ ] Baseline runners for Qwen2.5-Coder base (real, local), GPT-4 (mocked in week 1), Claude (mocked in week 1) — interfaces wired so a single `--live` flag activates real APIs in Phase 4
 - [ ] LoRA fine-tune on 3–5k curated examples via Unsloth/MLX, with documented Colab Pro fallback if MPS routing fails
 - [ ] Final eval: head-to-head head-to-head of fine-tuned model vs Qwen base, GPT-4, Claude on the 50-prompt graded set; report syntax pass rate, hallucination rate, idiomaticity (graded)
-- [ ] Model card published to Hugging Face Hub, license clearly marked, dataset provenance documented
+- [ ] GGUF quantization (Q4_K_M target) of the merged fine-tuned model — must run inference on M1/8GB via llama.cpp/Ollama/LM Studio with reasonable token throughput
+- [ ] Model card published to Hugging Face Hub, license clearly marked, dataset provenance documented, both fp16 weights and GGUF variant attached
 
 ### Out of Scope
 
 - Multi-turn chat / agentic LSL editing — out of scope. Focus is single-shot NL → LSL generation.
-- Targeting > 1.5B params — out of scope. Constraint is local M5 Max training; bigger models defeat the "small specialized model wins on narrow domain" thesis.
+- Targeting > 1.5B params — out of scope. The published artifact must run on the lowest-bar Apple Silicon Mac (M1, 8GB unified memory); bigger models break that floor and also defeat the "small specialized model wins on narrow domain" thesis.
 - Generating LSL alternatives (OSSL, Firestorm extensions) — out of scope. Vanilla Linden LSL only, to keep the eval target sharp.
 - Building a Second Life client or in-world UI for the model — out of scope. CLI / notebook interface only for v1.
 - Datasets > 50k examples — out of scope. Quality over quantity; 3–5k curated examples is the explicit thesis.
@@ -43,7 +44,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 
 - **Domain expertise:** Jon has 19 years in Second Life and deep LSL knowledge — including idioms, common anti-patterns, and intent-vs-implementation gaps that frontier models miss. This is the project's primary moat.
 - **Learning track:** Currently working through Karpathy's *Zero to Hero* and IBM's GenAI courses on Coursera. The project is intentionally a vehicle for applying that curriculum end-to-end.
-- **Hardware:** MacBook Pro M5 Max, 128GB unified memory. Primary training path: Unsloth + MLX. Fallback: Colab Pro if MPS proves limiting for the chosen LoRA config.
+- **Hardware floor:** Published artifact must run inference on the lowest-bar Apple Silicon Mac — **M1, 8GB unified memory**. Most Second Life creators are on modest hardware; a model that needs a workstation has no audience. Training happens on Jon's larger machine (or Colab Pro fallback), but the shipped weights must fit and run on M1/8GB. This forces GGUF quantization (Q4_K_M target) for the public release.
 - **No existing data:** The project starts from zero training data. Data acquisition (scrape + mine + synthesize) is itself a deliverable, not an input.
 - **Eval-first discipline:** The harness must be scaffolded *before* the first training run. Without that, training metrics are vibes; with it, every run produces evidence.
 - **Public from day one:** Portfolio value comes from documented methodology — including dead ends and negative results — not just from a successful final model.
@@ -52,7 +53,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 ## Constraints
 
 - **Tech stack — Python 3.11, uv, torch, transformers, datasets, unsloth, peft, trl, tokenizers** — Pinned for reproducibility. Aligned with what Karpathy / IBM courses teach so the project doubles as practice.
-- **Hardware — M5 Max 128GB, MPS-first** — Must work on Apple Silicon end-to-end. Colab Pro fallback is acceptable for training only, not for the dev loop.
+- **Hardware floor — inference on M1, 8GB unified memory** — The shipped artifact must run on the lowest-bar Apple Silicon Mac. This caps base model size at ~1.5B params and mandates GGUF quantization (Q4_K_M) for the public release. Training may use any available machine (M5 Max preferred, Colab Pro fallback acceptable); inference reproducibility on M1/8GB is the hard line.
 - **Timeline — 4 weeks (week 1 scaffold, weeks 2–4 data/train/eval)** — Time-boxed on purpose. Slip on training quality is acceptable; slip on shipping a public artifact is not.
 - **Budget — minimal, < $100 total cloud + API spend** — Claude API spend on synthetic generation estimated at $30–60. Cloud fallback only if needed. No hosted inference.
 - **Dataset size — 3–5k examples, not 50k** — Explicit constraint, not a default. Tests the "small + curated beats large + generic" hypothesis.
@@ -71,6 +72,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 | Public repo from day one, MIT | Portfolio value comes from documented methodology. Dead ends and negative results are part of the artifact. | — Pending |
 | Coarse 4-phase roadmap matching weeks 1–4 | One phase per week is a useful forcing function and matches Jon's stated framing. | — Pending |
 | LSL parser: 4hr spike on lslint, regex smoke fallback | Real parser is high-value but high-risk install on macOS. Time-box prevents week 1 slip. | — Pending |
+| Hardware floor: M1 / 8GB for inference; GGUF Q4_K_M as primary release format | Most Second Life creators run modest hardware. A model that needs a workstation has no audience. Q4_K_M of a 1.5B model fits comfortably in 8GB with room for KV cache. | — Pending |
 
 ---
-*Last updated: 2026-05-08 after initialization*
+*Last updated: 2026-05-08 after hardware-floor revision (M1/8GB inference target, GGUF release added)*
