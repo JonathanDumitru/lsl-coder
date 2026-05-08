@@ -88,6 +88,109 @@ def test_parser_used_documented():
 
 
 # ---------------------------------------------------------------------------
-# Hallucination Detector Tests (Task 3 — appended below)
+# Hallucination Detector Tests (Task 3)
 # ---------------------------------------------------------------------------
-# (Task 3 tests will be added to this file in the hallucination detector task)
+
+from eval.validators.hallucination_detector import (
+    detect_hallucinations,
+    load_function_list,
+    HallucinationResult,
+)
+
+LSL_WITH_KNOWN = 'default { state_entry() { llSay(0, "hi"); } }'
+LSL_WITH_FAKE = "default { state_entry() { llGetAgentInfo2(); } }"
+LSL_WITH_MIXED = "default { state_entry() { llSay(0, \"hi\"); llGetAgentInfo2(); } }"
+LSL_NO_LL_CALLS = "default { state_entry() { integer x = 5; } }"
+
+
+def test_hallucination_result_shape():
+    """detect_hallucinations('', set()) returns correct shape."""
+    result = detect_hallucinations("", set())
+    assert hasattr(result, "hallucinated_functions"), "Missing hallucinated_functions"
+    assert hasattr(result, "total_ll_calls"), "Missing total_ll_calls"
+    assert hasattr(result, "hallucination_rate"), "Missing hallucination_rate"
+    assert isinstance(result.hallucinated_functions, list)
+    assert isinstance(result.total_ll_calls, int)
+    assert isinstance(result.hallucination_rate, float)
+
+
+def test_known_function_not_hallucinated():
+    """llSay is known — hallucinated_functions == [] and hallucination_rate == 0.0."""
+    known = load_function_list(FUNC_LIST)
+    result = detect_hallucinations(LSL_WITH_KNOWN, known)
+    assert result.hallucinated_functions == [], (
+        f"llSay should not be hallucinated; got {result.hallucinated_functions}"
+    )
+    assert result.hallucination_rate == 0.0, (
+        f"Expected rate 0.0, got {result.hallucination_rate}"
+    )
+
+
+def test_fabricated_function_caught():
+    """llGetAgentInfo2 is fabricated — must appear in hallucinated_functions and rate == 1.0."""
+    known = load_function_list(FUNC_LIST)
+    result = detect_hallucinations(LSL_WITH_FAKE, known)
+    assert "llGetAgentInfo2" in result.hallucinated_functions, (
+        f"Expected llGetAgentInfo2 in hallucinated_functions, got {result.hallucinated_functions}"
+    )
+    assert abs(result.hallucination_rate - 1.0) < 1e-9, (
+        f"Expected hallucination_rate == 1.0, got {result.hallucination_rate}"
+    )
+
+
+def test_mixed_calls_partial_rate():
+    """1 known + 1 fake call returns hallucination_rate == 0.5."""
+    known = load_function_list(FUNC_LIST)
+    result = detect_hallucinations(LSL_WITH_MIXED, known)
+    assert abs(result.hallucination_rate - 0.5) < 1e-9, (
+        f"Expected hallucination_rate == 0.5, got {result.hallucination_rate}"
+    )
+    assert result.total_ll_calls == 2, (
+        f"Expected total_ll_calls == 2, got {result.total_ll_calls}"
+    )
+
+
+def test_zero_calls_zero_rate():
+    """No ll* calls => total_ll_calls == 0 AND hallucination_rate == 0.0 (no NaN)."""
+    known = load_function_list(FUNC_LIST)
+    result = detect_hallucinations(LSL_NO_LL_CALLS, known)
+    assert result.total_ll_calls == 0, (
+        f"Expected total_ll_calls == 0, got {result.total_ll_calls}"
+    )
+    assert result.hallucination_rate == 0.0, (
+        f"Expected hallucination_rate == 0.0 (not NaN), got {result.hallucination_rate}"
+    )
+    import math
+    assert not math.isnan(result.hallucination_rate), "hallucination_rate must not be NaN"
+
+
+def test_function_list_loadable():
+    """function_list.json loads as set[str] with len >= 30 and 'llSay' present."""
+    known = load_function_list(FUNC_LIST)
+    assert isinstance(known, set), f"load_function_list must return set, got {type(known)}"
+    assert len(known) >= 30, f"function_list must have >= 30 entries, got {len(known)}"
+    assert "llSay" in known, "function_list must contain 'llSay'"
+
+
+def test_function_list_has_all_expected_tag_functions():
+    """Every ll* function in prompts.jsonl expected_tags must be in function_list.json."""
+    import json
+
+    prompts_path = ROOT / "eval" / "prompts" / "prompts.jsonl"
+    known = load_function_list(FUNC_LIST)
+
+    missing = []
+    for line in prompts_path.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        record = json.loads(line)
+        for tag in record.get("expected_tags", []):
+            # Only check ll* functions; skip event handler names and constants
+            if tag.startswith("ll") and tag not in known:
+                missing.append((record["id"], tag))
+
+    assert not missing, (
+        f"These ll* expected_tags are missing from function_list.json:\n"
+        + "\n".join(f"  {pid}: {fn}" for pid, fn in missing)
+    )
