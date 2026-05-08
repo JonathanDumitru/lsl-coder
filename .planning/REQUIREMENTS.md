@@ -19,10 +19,10 @@ Requirements for the initial release (4-week milestone). Each maps to exactly on
 
 ### Eval Harness
 
-- [ ] **EVAL-01**: 50-prompt held-out set committed at `eval/prompts/prompts.jsonl` with fixed schema (`id`, `prompt`, `category`, `expected_tags`, `grader_notes`); never modified after Phase 1
-- [ ] **EVAL-02**: LSL syntax validator at `eval/validators/lsl_syntax.py` — 4-hour spike on lslint with regex-smoke fallback; returns `ValidationResult(ok, errors, parser_used)` so the model card can cite which path ran
-- [ ] **EVAL-03**: Hallucinated-function detector at `eval/validators/hallucination_detector.py` validates generated function calls against `eval/validators/function_list.json` (placeholder until Phase 2 wiki scrape populates it)
-- [ ] **EVAL-04**: Idiomaticity grader scaffold — JSON schema for human-graded scores (0–3) with rubric documented; Jon's domain expertise is the rater
+- [x] **EVAL-01**: 50-prompt held-out set committed at `eval/prompts/prompts.jsonl` with fixed schema (`id`, `prompt`, `category`, `expected_tags`, `grader_notes`); never modified after Phase 1
+- [x] **EVAL-02**: LSL syntax validator at `eval/validators/lsl_syntax.py` — 4-hour spike on lslint with regex-smoke fallback; returns `ValidationResult(ok, errors, parser_used)` so the model card can cite which path ran
+- [x] **EVAL-03**: Hallucinated-function detector at `eval/validators/hallucination_detector.py` validates generated function calls against `eval/validators/function_list.json` (placeholder until Phase 2 wiki scrape populates it)
+- [x] **EVAL-04**: Idiomaticity grader scaffold — JSON schema for human-graded scores (0–3) with rubric documented; Jon's domain expertise is the rater
 - [x] **EVAL-05**: Runner protocol at `eval/runners/base.py` — `BaseRunner` ABC with `name` and `generate(prompt) -> str`
 - [x] **EVAL-06**: Qwen base runner at `eval/runners/qwen_local.py` — real, loads Qwen2.5-Coder-1.5B via transformers, runs on MPS
 - [x] **EVAL-07**: GPT-4 runner at `eval/runners/openai_runner.py` — mock by default, real behind `--live` flag
@@ -127,10 +127,10 @@ Mapping requirements to roadmap phases. Status updated during execution.
 | SETUP-05 | Phase 1: Scaffold + Eval Harness | Complete |
 | SETUP-06 | Phase 1: Scaffold + Eval Harness | Complete |
 | SETUP-07 | Phase 1: Scaffold + Eval Harness | Complete |
-| EVAL-01 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-02 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-03 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-04 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-01 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-02 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-03 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-04 | Phase 1: Scaffold + Eval Harness | Complete |
 | EVAL-05 | Phase 1: Scaffold + Eval Harness | Complete |
 | EVAL-06 | Phase 1: Scaffold + Eval Harness | Complete |
 | EVAL-07 | Phase 1: Scaffold + Eval Harness | Complete |

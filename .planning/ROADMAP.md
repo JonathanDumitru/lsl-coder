@@ -77,7 +77,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold + Eval Harness | 2/4 | In Progress|  |
+| 1. Scaffold + Eval Harness | 3/4 | In Progress|  |
 | 2. Data Pipeline | 0/TBD | Not started | - |
 | 3. Training Run | 0/TBD | Not started | - |
 | 4. Final Eval + Publication | 0/TBD | Not started | - |

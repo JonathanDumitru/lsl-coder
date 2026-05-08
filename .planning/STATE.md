@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-scaffold-eval-harness/01-03-PLAN.md
-last_updated: "2026-05-08T12:59:41.554Z"
+stopped_at: Completed 01-scaffold-eval-harness/01-02-PLAN.md
+last_updated: "2026-05-08T13:04:04.012Z"
 last_activity: 2026-05-08 — Roadmap created; ready to plan Phase 1
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
+  completed_plans: 3
   percent: 0
 ---
 
@@ -52,6 +52,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-scaffold-eval-harness P01 | 8 | 3 tasks | 19 files |
 | Phase 01-scaffold-eval-harness P03 | 6m 8s | 3 tasks | 6 files |
+| Phase 01-scaffold-eval-harness P02 | 667 | 3 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -68,6 +69,9 @@ Recent decisions affecting current work:
 - [Phase 01-scaffold-eval-harness]: MPS active on author machine (device=mps, dtype=torch.float16); Plan 03 Qwen runner must use float16
 - [Phase 01-scaffold-eval-harness]: QwenLocalRunner: torch.float16 on MPS, torch.float32 on CPU; device_map explicit (never auto); openai/anthropic SDK imports gated in if self.live: branch
 - [Phase 01-scaffold-eval-harness]: Slow Qwen tests run during Plan 03: model cached at ~/.cache/huggingface/hub/ (2.9 GB); Plan 04 baseline run skips download
+- [Phase 01-scaffold-eval-harness]: lslint spike succeeded at Step 1 (5 min): macOS x86_64 binary runs via Rosetta 2 on ARM64/Darwin 25.x; parser_used='lslint' for all eval runs
+- [Phase 01-scaffold-eval-harness]: LL_CALL_PATTERN uses [a-zA-Z0-9]+ to catch digit-suffixed ll* functions like llGetAgentInfo2
+- [Phase 01-scaffold-eval-harness]: tools/lslint vendored in repo (no install step on fresh clone)
 
 ### Pending Todos
 
@@ -81,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-08T12:59:41.550Z
-Stopped at: Completed 01-scaffold-eval-harness/01-03-PLAN.md
+Last session: 2026-05-08T13:04:04.009Z
+Stopped at: Completed 01-scaffold-eval-harness/01-02-PLAN.md
 Resume file: None
