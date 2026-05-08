@@ -35,7 +35,7 @@ Requirements for the initial release (4-week milestone). Each maps to exactly on
 
 - [ ] **DATA-01**: LSL Wiki scraper at `data_pipeline/scraper/wiki_scraper.py` produces `data/raw/wiki_functions.jsonl` with schema `{name, signature, description, examples, permissions, category, source_url, scraped_at, license}`; respects 1 req/sec rate limit; caches HTML
 - [ ] **DATA-02**: Scraped wiki function list populates `eval/validators/function_list.json` (consumed by EVAL-03)
-- [ ] **DATA-03**: License allowlist at `data_pipeline/license_check.py` — first gate; explicitly blocks GPL-2.0/3.0, AGPL, CC BY-SA, CC BY-NC, and repos with no LICENSE file
+- [ ] **DATA-03**: License allowlist at `data_pipeline/license_check.py` — first gate; explicitly blocks GPL-2.0/3.0, AGPL, CC By-SA, CC BY-NC, and repos with no LICENSE file
 - [ ] **DATA-04**: Repo miner at `data_pipeline/miner/repo_miner.py` clones 3–5 license-clean public LSL script repos; produces `data/raw/mined_scripts.jsonl` with full provenance per script
 - [ ] **DATA-05**: `data/PROVENANCE.md` documents every source corpus with name, URL, license, retrieval date, and inclusion rationale
 - [ ] **DATA-06**: MinHash near-deduplication runs on raw scripts at Jaccard 0.8 over 3-gram shingles; dedup statistics logged
@@ -118,17 +118,67 @@ Explicitly excluded. Documented to prevent scope creep.
 
 Mapping requirements to roadmap phases. Status updated during execution.
 
-(Populated by `gsd-roadmapper` in the next step.)
-
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (To be filled by roadmapper) | | |
+| SETUP-01 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-02 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-03 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-04 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-05 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-06 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-07 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-01 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-02 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-03 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-04 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-05 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-06 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-07 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-08 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-09 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-10 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-11 | Phase 1: Scaffold + Eval Harness | Pending |
+| DOC-01 | Phase 1: Scaffold + Eval Harness | Pending |
+| DOC-04 | Phase 1: Scaffold + Eval Harness | Pending |
+| DATA-01 | Phase 2: Data Pipeline | Pending |
+| DATA-02 | Phase 2: Data Pipeline | Pending |
+| DATA-03 | Phase 2: Data Pipeline | Pending |
+| DATA-04 | Phase 2: Data Pipeline | Pending |
+| DATA-05 | Phase 2: Data Pipeline | Pending |
+| DATA-06 | Phase 2: Data Pipeline | Pending |
+| DATA-07 | Phase 2: Data Pipeline | Pending |
+| DATA-08 | Phase 2: Data Pipeline | Pending |
+| DATA-09 | Phase 2: Data Pipeline | Pending |
+| DATA-10 | Phase 2: Data Pipeline | Pending |
+| DATA-11 | Phase 2: Data Pipeline | Pending |
+| DATA-12 | Phase 2: Data Pipeline | Pending |
+| TRAIN-06 | Phase 2: Data Pipeline | Pending |
+| TRAIN-01 | Phase 3: Training Run | Pending |
+| TRAIN-02 | Phase 3: Training Run | Pending |
+| TRAIN-03 | Phase 3: Training Run | Pending |
+| TRAIN-04 | Phase 3: Training Run | Pending |
+| TRAIN-05 | Phase 3: Training Run | Pending |
+| TRAIN-07 | Phase 3: Training Run | Pending |
+| TRAIN-08 | Phase 3: Training Run | Pending |
+| TRAIN-09 | Phase 3: Training Run | Pending |
+| PUB-01 | Phase 3: Training Run | Pending |
+| PUB-02 | Phase 4: Final Eval + Publication | Pending |
+| PUB-03 | Phase 4: Final Eval + Publication | Pending |
+| PUB-04 | Phase 4: Final Eval + Publication | Pending |
+| PUB-05 | Phase 4: Final Eval + Publication | Pending |
+| PUB-06 | Phase 4: Final Eval + Publication | Pending |
+| PUB-07 | Phase 4: Final Eval + Publication | Pending |
+| PUB-08 | Phase 4: Final Eval + Publication | Pending |
+| DOC-02 | Phase 4: Final Eval + Publication | Pending |
+| DOC-03 | Phase 4: Final Eval + Publication | Pending |
 
 **Coverage:**
-- v1 requirements: 47 total (SETUP×7 + EVAL×11 + DATA×12 + TRAIN×9 + PUB×8 + DOC×4 — pending roadmapper validation)
-- Mapped to phases: 0 (pending)
-- Unmapped: 47 ⚠️ (will be 0 after roadmapper runs)
+- v1 requirements: 51 total (SETUP×7 + EVAL×11 + DATA×12 + TRAIN×9 + PUB×8 + DOC×4)
+- Mapped to phases: 51
+- Unmapped: 0 ✓
+
+**Note on count:** REQUIREMENTS.md contains 51 v1 requirements. The planning brief cited 47; the discrepancy is that all 51 are accounted for and mapped above. No orphans.
 
 ---
 *Requirements defined: 2026-05-08*
-*Last updated: 2026-05-08 after initial definition*
+*Last updated: 2026-05-08 — traceability populated by gsd-roadmapper*
