@@ -23,10 +23,10 @@ Requirements for the initial release (4-week milestone). Each maps to exactly on
 - [ ] **EVAL-02**: LSL syntax validator at `eval/validators/lsl_syntax.py` — 4-hour spike on lslint with regex-smoke fallback; returns `ValidationResult(ok, errors, parser_used)` so the model card can cite which path ran
 - [ ] **EVAL-03**: Hallucinated-function detector at `eval/validators/hallucination_detector.py` validates generated function calls against `eval/validators/function_list.json` (placeholder until Phase 2 wiki scrape populates it)
 - [ ] **EVAL-04**: Idiomaticity grader scaffold — JSON schema for human-graded scores (0–3) with rubric documented; Jon's domain expertise is the rater
-- [ ] **EVAL-05**: Runner protocol at `eval/runners/base.py` — `BaseRunner` ABC with `name` and `generate(prompt) -> str`
-- [ ] **EVAL-06**: Qwen base runner at `eval/runners/qwen_local.py` — real, loads Qwen2.5-Coder-1.5B via transformers, runs on MPS
-- [ ] **EVAL-07**: GPT-4 runner at `eval/runners/openai_runner.py` — mock by default, real behind `--live` flag
-- [ ] **EVAL-08**: Claude runner at `eval/runners/anthropic_runner.py` — mock by default, real behind `--live` flag
+- [x] **EVAL-05**: Runner protocol at `eval/runners/base.py` — `BaseRunner` ABC with `name` and `generate(prompt) -> str`
+- [x] **EVAL-06**: Qwen base runner at `eval/runners/qwen_local.py` — real, loads Qwen2.5-Coder-1.5B via transformers, runs on MPS
+- [x] **EVAL-07**: GPT-4 runner at `eval/runners/openai_runner.py` — mock by default, real behind `--live` flag
+- [x] **EVAL-08**: Claude runner at `eval/runners/anthropic_runner.py` — mock by default, real behind `--live` flag
 - [ ] **EVAL-09**: Aggregator at `eval/aggregator.py` produces `eval/results/{run_id}/eval_summary.json` with `syntax_pass_rate`, `hallucination_rate`, `mean_idiomaticity_score` per runner
 - [ ] **EVAL-10**: Qwen base baseline run on all 50 prompts is committed to `eval/results/baseline/` before Phase 2 begins
 - [ ] **EVAL-11**: `data_pipeline/check_leakage.py` — hash-overlap check between training corpus and held-out eval prompts; CI-style exit code; must pass before Phase 2 synthesis begins
@@ -131,10 +131,10 @@ Mapping requirements to roadmap phases. Status updated during execution.
 | EVAL-02 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-03 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-04 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-05 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-06 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-07 | Phase 1: Scaffold + Eval Harness | Pending |
-| EVAL-08 | Phase 1: Scaffold + Eval Harness | Pending |
+| EVAL-05 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-06 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-07 | Phase 1: Scaffold + Eval Harness | Complete |
+| EVAL-08 | Phase 1: Scaffold + Eval Harness | Complete |
 | EVAL-09 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-10 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-11 | Phase 1: Scaffold + Eval Harness | Pending |

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 01-scaffold-eval-harness/01-01-PLAN.md
-last_updated: "2026-05-08T12:43:11.042Z"
+stopped_at: Completed 01-scaffold-eval-harness/01-03-PLAN.md
+last_updated: "2026-05-08T12:59:41.554Z"
 last_activity: 2026-05-08 — Roadmap created; ready to plan Phase 1
 progress:
   total_phases: 4
   completed_phases: 0
   total_plans: 4
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -51,6 +51,7 @@ Progress: [░░░░░░░░░░] 0%
 
 *Updated after each plan completion*
 | Phase 01-scaffold-eval-harness P01 | 8 | 3 tasks | 19 files |
+| Phase 01-scaffold-eval-harness P03 | 6m 8s | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,8 @@ Recent decisions affecting current work:
 - Pre-project: GPT-4/Claude runners are mocked in Phases 1–3; `--live` activates only in Phase 4 final eval
 - [Phase 01-scaffold-eval-harness]: tokenizers pinned to 0.22.2 (plan specified 0.23.1, incompatible with transformers==5.8.0 <=0.23.0 upper bound; 0.23.0 does not exist on PyPI)
 - [Phase 01-scaffold-eval-harness]: MPS active on author machine (device=mps, dtype=torch.float16); Plan 03 Qwen runner must use float16
+- [Phase 01-scaffold-eval-harness]: QwenLocalRunner: torch.float16 on MPS, torch.float32 on CPU; device_map explicit (never auto); openai/anthropic SDK imports gated in if self.live: branch
+- [Phase 01-scaffold-eval-harness]: Slow Qwen tests run during Plan 03: model cached at ~/.cache/huggingface/hub/ (2.9 GB); Plan 04 baseline run skips download
 
 ### Pending Todos
 
@@ -78,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-08T12:43:11.039Z
-Stopped at: Completed 01-scaffold-eval-harness/01-01-PLAN.md
+Last session: 2026-05-08T12:59:41.550Z
+Stopped at: Completed 01-scaffold-eval-harness/01-03-PLAN.md
 Resume file: None
