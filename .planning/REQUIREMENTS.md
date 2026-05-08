@@ -9,13 +9,13 @@ Requirements for the initial release (4-week milestone). Each maps to exactly on
 
 ### Project Setup
 
-- [ ] **SETUP-01**: Repo is public on GitHub from day one with MIT license, `.gitignore` for ML artifacts, `README.md` placeholder
-- [ ] **SETUP-02**: Python 3.11 pinned via `.python-version`; `uv sync --frozen` reproduces the local environment exactly
-- [ ] **SETUP-03**: Local `pyproject.toml` declares pinned versions of mlx-lm, transformers, datasets, tokenizers, huggingface-hub, accelerate, anthropic, tenacity, tensorboard, ruff, pytest (no CUDA-only deps)
-- [ ] **SETUP-04**: Separate `requirements-colab.txt` declares the CUDA fallback stack (trl, peft, bitsandbytes) so the local resolver never sees them
-- [ ] **SETUP-05**: Repo skeleton exists with directories `data/`, `data_pipeline/`, `eval/`, `training/`, `model_cards/`, `checkpoints/`, plus README stubs in each
-- [ ] **SETUP-06**: `check_env.py` smoke test confirms MPS device available, mlx-lm imports, and prints the active dtype path on the user's machine
-- [ ] **SETUP-07**: `pytest` passes the harness smoke test from a clean clone
+- [x] **SETUP-01**: Repo is public on GitHub from day one with MIT license, `.gitignore` for ML artifacts, `README.md` placeholder
+- [x] **SETUP-02**: Python 3.11 pinned via `.python-version`; `uv sync --frozen` reproduces the local environment exactly
+- [x] **SETUP-03**: Local `pyproject.toml` declares pinned versions of mlx-lm, transformers, datasets, tokenizers, huggingface-hub, accelerate, anthropic, tenacity, tensorboard, ruff, pytest (no CUDA-only deps)
+- [x] **SETUP-04**: Separate `requirements-colab.txt` declares the CUDA fallback stack (trl, peft, bitsandbytes) so the local resolver never sees them
+- [x] **SETUP-05**: Repo skeleton exists with directories `data/`, `data_pipeline/`, `eval/`, `training/`, `model_cards/`, `checkpoints/`, plus README stubs in each
+- [x] **SETUP-06**: `check_env.py` smoke test confirms MPS device available, mlx-lm imports, and prints the active dtype path on the user's machine
+- [x] **SETUP-07**: `pytest` passes the harness smoke test from a clean clone
 
 ### Eval Harness
 
@@ -71,10 +71,10 @@ Requirements for the initial release (4-week milestone). Each maps to exactly on
 
 ### Documentation
 
-- [ ] **DOC-01**: README v1 (Phase 1) contains thesis, methodology preview, honest risk section, and week 2–4 milestone checklist
+- [x] **DOC-01**: README v1 (Phase 1) contains thesis, methodology preview, honest risk section, and week 2–4 milestone checklist
 - [ ] **DOC-02**: README final (Phase 4) contains actual results, comparison table, run-locally instructions, link to HF Hub model
 - [ ] **DOC-03**: `docs/METHODOLOGY.md` is annotated post-hoc with what happened vs planned (negative results are part of the artifact)
-- [ ] **DOC-04**: `LICENSE` file (MIT) is committed at the repo root in Phase 1
+- [x] **DOC-04**: `LICENSE` file (MIT) is committed at the repo root in Phase 1
 
 ## v2 Requirements
 
@@ -120,13 +120,13 @@ Mapping requirements to roadmap phases. Status updated during execution.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SETUP-01 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-02 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-03 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-04 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-05 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-06 | Phase 1: Scaffold + Eval Harness | Pending |
-| SETUP-07 | Phase 1: Scaffold + Eval Harness | Pending |
+| SETUP-01 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-02 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-03 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-04 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-05 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-06 | Phase 1: Scaffold + Eval Harness | Complete |
+| SETUP-07 | Phase 1: Scaffold + Eval Harness | Complete |
 | EVAL-01 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-02 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-03 | Phase 1: Scaffold + Eval Harness | Pending |
@@ -138,8 +138,8 @@ Mapping requirements to roadmap phases. Status updated during execution.
 | EVAL-09 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-10 | Phase 1: Scaffold + Eval Harness | Pending |
 | EVAL-11 | Phase 1: Scaffold + Eval Harness | Pending |
-| DOC-01 | Phase 1: Scaffold + Eval Harness | Pending |
-| DOC-04 | Phase 1: Scaffold + Eval Harness | Pending |
+| DOC-01 | Phase 1: Scaffold + Eval Harness | Complete |
+| DOC-04 | Phase 1: Scaffold + Eval Harness | Complete |
 | DATA-01 | Phase 2: Data Pipeline | Pending |
 | DATA-02 | Phase 2: Data Pipeline | Pending |
 | DATA-03 | Phase 2: Data Pipeline | Pending |
