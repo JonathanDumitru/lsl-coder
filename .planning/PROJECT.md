@@ -17,7 +17,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 ### Active
 
 - [ ] Public GitHub repo, MIT licensed, with a thesis-driven README, methodology, honest risk section, and week 2–4 milestone checklist
-- [ ] Reproducible Python environment (uv-managed, Python 3.11, pinned deps for torch/transformers/datasets/unsloth/peft/trl/tokenizers)
+- [ ] Reproducible Python environment (uv-managed, Python 3.11). Local `pyproject.toml`: torch (MPS), transformers, datasets, tokenizers, mlx, mlx-lm, accelerate, anthropic, openai, httpx, pytest, ruff. Separate `requirements-colab.txt`: trl, peft, bitsandbytes (CUDA-only deps isolated)
 - [ ] Repo skeleton: `data/`, `training/`, `eval/`, `data_pipeline/`, `model_cards/`
 - [ ] Specification (not yet executed) for scraping the LSL Wiki function reference into a structured JSONL
 - [ ] Specification (not yet executed) for mining 3–5 license-clean public LSL script repos
@@ -26,7 +26,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 - [ ] LSL syntax validator (4hr timeboxed spike on a real parser like lslint; regex smoke check fallback otherwise)
 - [ ] Hallucinated-function detector that validates generated function calls against the scraped LSL Wiki function list
 - [ ] Baseline runners for Qwen2.5-Coder base (real, local), GPT-4 (mocked in week 1), Claude (mocked in week 1) — interfaces wired so a single `--live` flag activates real APIs in Phase 4
-- [ ] LoRA fine-tune on 3–5k curated examples via Unsloth/MLX, with documented Colab Pro fallback if MPS routing fails
+- [ ] LoRA fine-tune on 3–5k curated examples via `mlx_lm.lora` CLI on Apple Silicon (primary path), with documented Colab Pro fallback using TRL + PEFT if local training is too slow or memory-bound
 - [ ] Final eval: head-to-head head-to-head of fine-tuned model vs Qwen base, GPT-4, Claude on the 50-prompt graded set; report syntax pass rate, hallucination rate, idiomaticity (graded)
 - [ ] GGUF quantization (Q4_K_M target) of the merged fine-tuned model — must run inference on M1/8GB via llama.cpp/Ollama/LM Studio with reasonable token throughput
 - [ ] Model card published to Hugging Face Hub, license clearly marked, dataset provenance documented, both fp16 weights and GGUF variant attached
@@ -52,7 +52,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 
 ## Constraints
 
-- **Tech stack — Python 3.11, uv, torch, transformers, datasets, unsloth, peft, trl, tokenizers** — Pinned for reproducibility. Aligned with what Karpathy / IBM courses teach so the project doubles as practice.
+- **Tech stack — Python 3.11, uv, torch (MPS), transformers, datasets, tokenizers, mlx, mlx-lm** for local; **trl, peft, bitsandbytes** isolated to a separate Colab-only requirements file — Pinned for reproducibility. Unsloth is *not* in the local stack: it requires CUDA and does not support Apple Silicon training as of May 2026. Apple's `mlx-lm` v0.31+ is the LoRA tool for on-device training.
 - **Hardware floor — inference on M1, 8GB unified memory** — The shipped artifact must run on the lowest-bar Apple Silicon Mac. This caps base model size at ~1.5B params and mandates GGUF quantization (Q4_K_M) for the public release. Training may use any available machine (M5 Max preferred, Colab Pro fallback acceptable); inference reproducibility on M1/8GB is the hard line.
 - **Timeline — 4 weeks (week 1 scaffold, weeks 2–4 data/train/eval)** — Time-boxed on purpose. Slip on training quality is acceptable; slip on shipping a public artifact is not.
 - **Budget — minimal, < $100 total cloud + API spend** — Claude API spend on synthetic generation estimated at $30–60. Cloud fallback only if needed. No hosted inference.
@@ -66,7 +66,7 @@ A user describes what they want a Second Life object to do, in plain English, an
 |----------|-----------|---------|
 | Base model: Qwen2.5-Coder-1.5B | Strong code base at the smallest size that fits on-device with headroom for LoRA. Apache 2.0 license. | — Pending |
 | Synthetic data direction: script → NL (not NL → script) | Real scripts encode real idioms. Asking Claude to write LSL from scratch would poison the dataset with non-idiomatic code. | — Pending |
-| Training framework: Unsloth + MLX (Colab Pro fallback) | Unsloth is the fastest LoRA path; MLX is the only first-class Apple Silicon training story. Fallback documented for risk mitigation. | — Pending |
+| Training framework: `mlx-lm` (local, Apple Silicon) + TRL/PEFT (Colab fallback) | Unsloth was the original assumption but does not support Apple Silicon training as of May 2026 (CUDA-only). Apple's `mlx-lm` v0.31+ is the first-class on-device LoRA tool, with `mlx_lm.lora` CLI covering LoRA/QLoRA/DoRA. TRL+PEFT keeps the Colab fallback path on the standard HF rails. | — Pending |
 | Eval-first: harness before training | Without a harness, training metrics are vibes. With it, every run produces evidence. | — Pending |
 | Mocked GPT-4/Claude runners in week 1 | Saves API spend on a 50-prompt set that isn't graded yet; proves harness shape; activates with `--live` flag in Phase 4. | — Pending |
 | Public repo from day one, MIT | Portfolio value comes from documented methodology. Dead ends and negative results are part of the artifact. | — Pending |
@@ -75,4 +75,4 @@ A user describes what they want a Second Life object to do, in plain English, an
 | Hardware floor: M1 / 8GB for inference; GGUF Q4_K_M as primary release format | Most Second Life creators run modest hardware. A model that needs a workstation has no audience. Q4_K_M of a 1.5B model fits comfortably in 8GB with room for KV cache. | — Pending |
 
 ---
-*Last updated: 2026-05-08 after hardware-floor revision (M1/8GB inference target, GGUF release added)*
+*Last updated: 2026-05-08 after stack research correction (Unsloth → mlx-lm; Unsloth has no Apple Silicon training support as of May 2026)*
