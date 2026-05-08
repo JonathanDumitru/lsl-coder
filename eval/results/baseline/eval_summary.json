@@ -1,0 +1,29 @@
+{
+  "syntax_pass_rate": {
+    "mean": 0.0,
+    "spread": 0.0,
+    "by_pass": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "hallucination_rate": {
+    "mean": 0.0593,
+    "spread": 0.0487,
+    "by_pass": [
+      0.0519,
+      0.0387,
+      0.0874
+    ]
+  },
+  "mean_idiomaticity_score": null,
+  "run_id": "baseline",
+  "model": "qwen_base",
+  "n_prompts": 50,
+  "n_passes": 3,
+  "mean_latency_ms": 18796.77,
+  "evaluated_at": "2026-05-08T14:01:53.453691+00:00",
+  "validator": "lslint",
+  "temperature": 0.2
+}
