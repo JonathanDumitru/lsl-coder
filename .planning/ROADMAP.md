@@ -29,7 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. `eval/prompts/prompts.jsonl` exists with 50 entries matching the fixed schema and is never modified after this phase
   4. Running the Qwen base runner against all 50 prompts produces a committed `eval/results/baseline/eval_summary.json` with all three metrics present: `syntax_pass_rate`, `hallucination_rate`, `mean_idiomaticity_score`
   5. `python data_pipeline/check_leakage.py` exits 0 and `training/run_safe.sh` exists with `--grad-checkpoint` enforced
-**Plans**: TBD
+**Plans**: 4 plans
+- [ ] 01-01-PLAN.md — Repo skeleton + uv env + pinned deps + dev tooling + README v1 + test infrastructure (SETUP-01..07, DOC-01, DOC-04)
+- [ ] 01-02-PLAN.md — Sealed 50-prompt held-out set + idiomaticity rubric + LSL syntax validator (lslint spike + regex fallback) + hallucination detector (EVAL-01..04)
+- [ ] 01-03-PLAN.md — BaseRunner ABC + Qwen real runner + GPT-4/Claude mocked runners (EVAL-05..08)
+- [ ] 01-04-PLAN.md — Aggregator + check_leakage.py + harness driver + committed Qwen base baseline run (EVAL-09, EVAL-10, EVAL-11)
 
 ### Phase 2: Data Pipeline
 **Goal**: A clean, deduplicated, license-verified corpus of 3–5k (NL, LSL) training pairs exists in `data/training/train.jsonl` and `val.jsonl`, with full provenance and a passing leakage check
@@ -73,7 +77,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Scaffold + Eval Harness | 0/TBD | Not started | - |
+| 1. Scaffold + Eval Harness | 0/4 | Planned | - |
 | 2. Data Pipeline | 0/TBD | Not started | - |
 | 3. Training Run | 0/TBD | Not started | - |
 | 4. Final Eval + Publication | 0/TBD | Not started | - |
